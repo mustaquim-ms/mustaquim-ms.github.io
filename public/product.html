@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Storefront | Mustaquim Ahmad - IT & Systems Assets</title>
+  <meta name="description" content="Digital Storefront by Mustaquim Ahmad — SONCHOY 360° BDT Personal Finance Command Center, ATS Engineering Toolkits, and SysAdmin Automation Playbooks." />
+  <meta name="author" content="Mustaquim Ahmad" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #010308;
+      --bg-card: #060b16;
+      --border-glass: rgba(0, 240, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #7ed957;
+      --accent-gold: #ffb423;
+      --accent-cyan: #00f0ff;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 240, 255, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(126, 217, 87, 0.05), transparent 42%);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan), var(--accent-gold));
+      width: 0%;
+      z-index: 99999;
+      box-shadow: 0 0 10px var(--accent-green);
+      transition: width 0.08s ease-out;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding: 12px 28px;
+      width: 94%;
+      max-width: 1020px;
+      background: rgba(5, 9, 20, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 50px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      z-index: 10000;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .custom-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #050914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: var(--accent-green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: 0.25s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-cyan);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .btn-cyber {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      background: transparent;
+      border: 1px solid var(--accent-green);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-cyber:hover {
+      background: var(--accent-green);
+      color: #010308;
+      box-shadow: 0 0 20px rgba(126, 217, 87, 0.45);
+    }
+
+    .btn-primary-action {
+      width: 100%;
+      padding: 14px;
+      font-size: 0.92rem;
+      background: linear-gradient(135deg, var(--accent-green), #00cc66);
+      color: #010308;
+      font-weight: 800;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(126, 217, 87, 0.35);
+      transition: 0.25s;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+    }
+
+    .btn-primary-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(126, 217, 87, 0.65);
+    }
+
+    .section {
+      padding: 136px 5% 50px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .shop-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .shop-header h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+    }
+
+    .shop-header h1 span {
+      color: var(--accent-green);
+      text-shadow: 0 0 20px rgba(126, 217, 87, 0.35);
+    }
+
+    .shop-header p {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .category-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      border-left: 4px solid var(--accent-green);
+      padding-left: 14px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-green);
+      box-shadow: 0 18px 38px rgba(0, 240, 255, 0.14);
+    }
+
+    .product-card-media {
+      height: 210px;
+      width: 100%;
+      background: linear-gradient(135deg, #050914, #0b1728);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(1, 3, 8, 0.9);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .product-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .product-card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .product-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    .buyer-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 3, 8, 0.94);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-container {
+      background: #050914;
+      border: 1px solid rgba(126, 217, 87, 0.4);
+      border-radius: 24px;
+      max-width: 1020px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 240, 255, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .modal-close:hover {
+      background: #ff003c;
+      border-color: #ff003c;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(1, 3, 8, 0.7);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent-green);
+      color: #010308;
+      border-color: var(--accent-green);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .psych-box {
+      background: linear-gradient(135deg, rgba(255, 180, 35, 0.08), rgba(0, 240, 255, 0.05));
+      border-left: 3px solid var(--accent-gold);
+      padding: 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      font-style: italic;
+    }
+
+    .checkout-box {
+      background: rgba(1, 3, 8, 0.7);
+      border: 1px solid var(--border-glass);
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .bkash-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e2136e;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .bkash-logo {
+      background: #fff;
+      color: #e2136e;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-bottom: 5px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px;
+      background: rgba(1, 3, 8, 0.92);
+      border: 1px solid var(--border-glass);
+      border-radius: 6px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-green);
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <span class="custom-logo">M</span>
+      <span>MUSTAQUIM</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Portfolio</a></li>
+      <li><a href="/#skills">Matrix</a></li>
+      <li><a href="/#projects">Deployments</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/product.html" class="active">Storefront</a></li>
+    </ul>
+    <a href="mailto:mustaquimmahmad@gmail.com" class="btn-cyber" style="padding: 8px 16px; font-size: 0.72rem;">Connect</a>
+  </nav>
+
+  <section class="section shop-header" style="padding-bottom: 18px;">
+    <h1>Digital <span>Marketplace</span></h1>
+    <p>High-performance Excel workbooks, automated productivity systems, and IT engineering playbooks built to scale your workflow and personal clarity.</p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <h2 class="category-title">Available Digital Assets</h2>
+    <div class="products-grid">
+      <div class="product-card" data-product-id="sonchoy">
+        <div class="product-card-media">
+          <span class="product-badge">Excel &amp; Sheets</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 2rem; color: var(--accent-green); font-weight: 800; margin-bottom: 8px;">৳ 360°</div>
+            <div style="font-family: var(--font-mono); font-size: 0.86rem; color: #fff; font-weight: 700;">SONCHOY 360° DASHBOARD</div>
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-cyan); margin-top: 4px;">Native BDT Lakh / Crore Engine</div>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title">SONCHOY 360° Personal Finance Command Center</h3>
+          <p class="product-card-desc">An automated wealth tracker custom-tailored with native BDT Lakh/Crore formatting, categorized expense logs, debt ledger, Zakat calculator, and annual cashflow matrix.</p>
+          <div class="product-card-footer">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div class="product-price">৳499 <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400;">BDT</span></div>
+              <div class="buyer-metric">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green);"></span>
+                <span class="live-user-count">78</span>+ Verified Users
+              </div>
+            </div>
+            <button type="button" class="btn-cyber" onclick="openProductModal('sonchoy')">Inspect Modules →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="category-title" style="margin-top: 40px; border-left-color: var(--accent-gold);">Upcoming Engineering Kits <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 400;">(In Pipeline)</span></h2>
+    <div class="products-grid">
+      <div class="product-card" style="opacity: 0.82;">
+        <div class="product-card-media" style="background: #070d1a;">
+          <span class="product-badge" style="border-color: var(--accent-gold); color: var(--accent-gold);">In Pipeline</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-gold); font-weight: 800; margin-bottom: 6px;">ATS // CV</div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff;">ATS-Hardened Executive Kit</div>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title">ATS-Optimized Executive Resume Toolkit</h3>
+          <p class="product-card-desc">Parser-verified resume frameworks and technical cover letter systems engineered specifically for IT Operations and Cybersecurity leaders.</p>
+          <div class="product-card-footer">
+            <div class="product-price" style="color: var(--accent-gold); font-size: 1rem;">In Development</div>
+            <span class="btn-cyber" style="color: var(--accent-gold); border-color: rgba(255, 180, 35, 0.35); opacity: 0.65; cursor: not-allowed;">Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" style="opacity: 0.82;">
+        <div class="product-card-media" style="background: #070d1a;">
+          <span class="product-badge" style="border-color: var(--accent-gold); color: var(--accent-gold);">In Pipeline</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-gold); font-weight: 800; margin-bottom: 6px;">PY / PS1</div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff;">SysAdmin Automation Vault</div>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title">IT Infrastructure Automation Scripting Suite</h3>
+          <p class="product-card-desc">Modular PowerShell and Python scripts for Windows Server maintenance, AD hygiene, log parsing, and Dual-WAN telemetry alerts.</p>
+          <div class="product-card-footer">
+            <div class="product-price" style="color: var(--accent-gold); font-size: 1rem;">In Development</div>
+            <span class="btn-cyber" style="color: var(--accent-gold); border-color: rgba(255, 180, 35, 0.35); opacity: 0.65; cursor: not-allowed;">Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" style="opacity: 0.82;">
+        <div class="product-card-media" style="background: #070d1a;">
+          <span class="product-badge" style="border-color: var(--accent-gold); color: var(--accent-gold);">In Pipeline</span>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--accent-gold); font-weight: 800; margin-bottom: 6px;">SLA // KPI</div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff;">ITSM Incident Matrix</div>
+          </div>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-title">ITSM Incident &amp; SLA Performance Tracker</h3>
+          <p class="product-card-desc">Operations matrix template to track Tier 1/2 escalations, MTTR baselines, and team SLA compliance automatically.</p>
+          <div class="product-card-footer">
+            <div class="product-price" style="color: var(--accent-gold); font-size: 1rem;">In Development</div>
+            <span class="btn-cyber" style="color: var(--accent-gold); border-color: rgba(255, 180, 35, 0.35); opacity: 0.65; cursor: not-allowed;">Locked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-container">
+      <button type="button" class="modal-close" onclick="closeProductModal()" aria-label="Close">×</button>
+      <div id="modal-content-body"></div>
+    </div>
+  </div>
+
+  <footer style="padding: 48px 5% 24px; border-top: 1px solid rgba(255, 255, 255, 0.06); margin-top: 60px; text-align: center; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.82rem;">
+    <p>&copy; 2026 Mustaquim Ahmad. All rights reserved. Secure Digital Storefront · <a href="/" style="color: var(--accent-cyan); text-decoration: none;">Return to Portfolio</a></p>
+  </footer>
+
+  <script>
+    const productsData = {
+      sonchoy: {
+        title: "SONCHOY 360° Personal Finance Command Center",
+        price: "499 BDT",
+        originalPrice: "1,500 BDT",
+        usersCount: "78",
+        subtitle: "Built for Google Sheets & Microsoft Excel with native BDT Lakh / Crore formatting.",
+        psychHook: "৳499 costs less than one meal out, yet prevents thousands of Taka in untracked impulse leaks while organizing your annual net worth and Zakat clarity.",
+        features: [
+          "Works natively in Microsoft Excel & Google Sheets",
+          "100% automated dynamic formulas — zero manual math",
+          "Custom BDT Lakh and Crore numeric formatting engine",
+          "Dedicated modules for Debt/Loan ledger and Zakat calculation"
+        ],
+        mediaTabs: [
+          { name: "1. Dashboard", desc: "Real-time net worth summary, monthly savings velocity, and asset allocation breakdown." },
+          { name: "2. Transactions", desc: "Granular categorized income/expense logging with automated dynamic filters." },
+          { name: "3. Festivals / Zakat", desc: "Automated Nisab tracking, Zakat due calculator, and targeted festival budgets." },
+          { name: "4. Debt / Loan", desc: "Track personal lendings, borrowings, repayment timelines, and settlement status." },
+          { name: "5. Annual Matrix", desc: "Year-over-year macro cashflow view for long-term wealth planning." }
+        ],
+        googleFormAction: "https://forms.gle/oF6yiDPqRXg4dkc96"
+      }
+    };
+
+    window.addEventListener("scroll", () => {
+      const progressBar = document.getElementById("scroll-progress");
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.max(0, Math.min(pct, 100))}%`;
+    });
+
+    function openProductModal(productId) {
+      const product = productsData[productId];
+      if (!product) return;
+
+      const html = `
+        <span class="product-badge" style="position:static; display:inline-block; margin-bottom:14px;">Active Digital Asset</span>
+        <h2 style="font-size: 1.65rem; font-weight: 900; margin-bottom: 10px; line-height: 1.2;">${product.title}</h2>
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap;">
+          <span style="font-size: 1.7rem; font-weight: 900; color: var(--accent-green); font-family: var(--font-mono);">${product.price}</span>
+          <span style="font-size: 0.95rem; color: var(--text-muted); text-decoration: line-through;">${product.originalPrice}</span>
+          <span style="background: rgba(255, 180, 35, 0.15); color: var(--accent-gold); padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-family: var(--font-mono);">66% OFF</span>
+          <div class="buyer-metric" style="margin-left: auto;">
+            <span>${product.usersCount}+ Active Users</span>
+          </div>
+        </div>
+        <p style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.88rem;">${product.subtitle}</p>
+        <div class="psych-box">${product.psychHook}</div>
+        <div class="modal-grid">
+          <div>
+            <h4 style="font-size: 0.86rem; margin-bottom: 10px; color: var(--accent-cyan); font-family: var(--font-mono); text-transform: uppercase;">Included Capabilities</h4>
+            <ul style="color: var(--text-muted); font-size: 0.84rem; line-height: 1.75; padding-left: 18px; font-family: var(--font-mono); margin-bottom: 20px;">
+              ${product.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+            <h4 style="font-size: 0.84rem; margin-bottom: 8px; color: var(--text-main); font-family: var(--font-mono);">Interactive Product Modules:</h4>
+            <div class="tab-buttons">
+              ${product.mediaTabs.map((m, idx) => `<button type="button" class="tab-btn ${idx === 0 ? 'active' : ''}" onclick="switchModalTab(event, 'modal-pane-${idx}')">${m.name}</button>`).join('')}
+            </div>
+            <div>
+              ${product.mediaTabs.map((m, idx) => `
+                <div id="modal-pane-${idx}" class="tab-pane ${idx === 0 ? 'active' : ''}">
+                  <div style="background:#080e1a; border: 1px solid rgba(0,240,255,0.2); border-radius:10px; padding:26px; text-align:center;">
+                    <div style="font-family:var(--font-mono); font-weight:bold; color:var(--accent-green); font-size: 1rem;">${m.name}</div>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 10px; font-family: var(--font-mono); line-height: 1.6;">${m.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="checkout-box">
+              <div class="bkash-banner">
+                <span>Pay via bKash Personal / Merchant</span>
+                <div class="bkash-logo">bKash</div>
+              </div>
+              <p style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
+                <strong>Step 1:</strong> Send exact <strong style="color:#fff;">${product.price}</strong> to bKash or Nagad: <strong style="color:var(--accent-green);">01627562313</strong><br>
+                <strong>Step 2:</strong> Submit verification details below to receive template delivery within 30 minutes.
+              </p>
+              <form action="${product.googleFormAction}" target="_blank" method="GET">
+                <div class="form-group">
+                  <label>Your Name</label>
+                  <input type="text" class="form-control" placeholder="Your Name" required />
+                </div>
+                <div class="form-group">
+                  <label>Email (For Template Delivery)</label>
+                  <input type="email" class="form-control" placeholder="name@mail.com" required />
+                </div>
+                <div class="form-group">
+                  <label>bKash Sender Number</label>
+                  <input type="text" class="form-control" placeholder="017XXXXXXXX" required />
+                </div>
+                <div class="form-group">
+                  <label>bKash Transaction ID (TrxID)</label>
+                  <input type="text" class="form-control" placeholder="e.g. 9G74H82K1" required style="border-color:var(--accent-green);" />
+                </div>
+                <button type="submit" class="btn-primary-action">Submit &amp; Claim Access</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modal-content-body').innerHTML = html;
+      document.getElementById('productModal').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    function switchModalTab(evt, paneId) {
+      const root = evt.target.closest('.modal-grid');
+      root.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      evt.target.closest('.tab-buttons').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('productModal')) closeProductModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductModal();
+    });
+  </script>
+</body>
+</html>
