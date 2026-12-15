@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Gradient Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03050a,45:064e3b,80:10b981,100:e5c17a&height=250&section=header&text=Mustaquim%20Ahmad&fontSize=56&fontColor=f8fafc&animation=fadeIn&fontAlignY=38&desc=IT%20Officer%20%E2%80%A2%20Zero-Trust%20Cyber%20Ops%20%E2%80%A2%20AIOps%20Engineering&descAlignY=62&descSize=17&descColor=6ee7b7" alt="Mustaquim Ahmad — Cyber Operations & AIOps Portfolio" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03050a,45:064e3b,80:10b981,100:e5c17a&height=250&section=header&text=Mustaquim%20Ahmad&fontSize=56&fontColor=f8fafc&animation=fadeIn&fontAlignY=38&desc=IT%20Officer%20%E2%80%A2%20Zero-Trust%20Cyber%20Ops%20%E2%80%A2%20AIOps%20Engineering&descAlignY=62&descSize=17&descColor=6ee7b7" alt="Mustaquim Ahmad — Cyber Operations and AIOps Portfolio" width="100%" />
 
 <!-- Animated Typewriter Headline -->
 <a href="https://mustaquim-ms.github.io/">
@@ -39,20 +39,20 @@
 ## 🚀 Executive Mandate
 
 ```yaml
-operator: "Mustaquim Ahmad"
-role: "Information Technology Officer · Cyber Operations · AIOps Strategist"
+operator:   "Mustaquim Ahmad"
+role:       "Information Technology Officer · Cyber Operations · AIOps Strategist"
 experience: "9+ Years Enterprise IT, Security & Automation (Since Jan 2016)"
-location: "Dhaka, Bangladesh"
-mandate: "Transforming fragile IT estates into self-healing, Zero-Trust resilient systems."
+location:   "Dhaka, Bangladesh"
+mandate:    "Transforming fragile IT estates into self-healing, Zero-Trust resilient systems."
 ```
 
-> _"I don't just keep critical systems online; I architect autonomous infrastructure that compounds security, observability, and operational velocity."_
+> *"I don't just keep critical systems online; I architect autonomous infrastructure that compounds security, observability, and operational velocity."*
 
 <div align="center">
 
-|    Network Availability     |    Managed Enterprise Fleet     |     Enterprise SLA & FCR     |  Peer-Reviewed Research  |
-| :-------------------------: | :-----------------------------: | :--------------------------: | :----------------------: |
-|         **`99.9%`**         |        **`500+ Assets`**        |   **`95% SLA · 90% FCR`**    |   **`3 Zenodo DOIs`**    |
+| Network Availability | Managed Enterprise Fleet | Enterprise SLA & FCR | Peer-Reviewed Research |
+| :---: | :---: | :---: | :---: |
+| **`99.9%`** | **`500+ Assets`** | **`95% SLA · 90% FCR`** | **`3 Zenodo DOIs`** |
 | Multi-ISP Dual-WAN Failover | Endpoint & Lifecycle Governance | Arla Foods & G2G Escalations | LSTM & Acoustic AIOps ML |
 
 </div>
@@ -61,12 +61,12 @@ mandate: "Transforming fragile IT estates into self-healing, Zero-Trust resilien
 
 ## 🎯 Core Impact Pillars
 
-| Strategic Pillar                        | Architectural Shift                                                                                | Measurable Outcome                                     |
-| :-------------------------------------- | :------------------------------------------------------------------------------------------------- | :----------------------------------------------------- |
-| **🛡️ Zero-Trust Identity & Edge**       | Implicit LAN trust → Hardware MFA, Conditional Access, Active Directory RBAC & perimeter hardening | Neutralizes lateral movement & secures 500+ endpoints  |
-| **🤖 AIOps & Predictive Telemetry**     | Reactive ticket firefighting → LSTM Autoencoder sequence modeling, PRTG/MRTG probes & SSH daemons  | **-20% downtime**, **-30% recurring issues** via RCA   |
-| **☁️ Cloud Endpoint Governance**        | Manual imaging → Centralized Azure AD (Entra ID), SCCM & Microsoft Intune automation               | Zero-touch fleet compliance & automated backups        |
-| **🏥 Clinical & Enterprise Continuity** | Single-ISP fragility → Dual-WAN failover, MySoft HMS/EMR/POS stability & Linux VoIP PBX            | **99.9% uptime** across clinical & remote health camps |
+| Strategic Pillar | Architectural Shift | Measurable Outcome |
+| :--- | :--- | :--- |
+| **🛡️ Zero-Trust Identity & Edge** | Implicit LAN trust → Hardware MFA, Conditional Access, Active Directory RBAC & perimeter hardening | Neutralizes lateral movement & secures 500+ endpoints |
+| **🤖 AIOps & Predictive Telemetry** | Reactive ticket firefighting → LSTM Autoencoder sequence modeling, PRTG/MRTG probes & SSH daemons | **-20% downtime**, **-30% recurring issues** via RCA |
+| **☁️ Cloud Endpoint Governance** | Manual imaging → Centralized Azure AD (Entra ID), SCCM & Microsoft Intune automation | Zero-touch fleet compliance & automated backups |
+| **🏥 Clinical & Enterprise Continuity** | Single-ISP fragility → Dual-WAN failover, MySoft HMS/EMR/POS stability & Linux VoIP PBX | **99.9% uptime** across clinical & remote health camps |
 
 ---
 
@@ -80,13 +80,13 @@ mandate: "Transforming fragile IT estates into self-healing, Zero-Trust resilien
 
 <br />
 
-| Domain                                   | Core Platforms, Protocols & Tooling                                                                                                           |
-| :--------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| **☁️ Identity & Endpoint Cloud**         | Microsoft Entra ID (Azure AD), Microsoft Intune, Windows Autopilot, SCCM / MECM, Windows Server (AD DS, GPO, DNS, DHCP)                       |
-| **🔒 Defensive SecOps & Perimeter**      | Zero-Trust Architecture, Edge Firewalls, MikroTik RouterOS (MTCNA), SSH Sentinel Alert, Octesy Helix EDR, OctaGuard USB Shield, CIS Hardening |
-| **⚡ AIOps & Automation**                | Python Telemetry & HLS Servers, PowerShell Remediation Scripts, Bash Daemons, LSTM Sequence Autoencoders, Acoustic Side-Channel ML            |
-| **📡 Core Infrastructure & Clinical IT** | Dual-WAN Multi-ISP Failover, HMS / EMR / POS Platforms, Linux Call-Center PBX VoIP, PRTG & MRTG Telemetry, CCTV & Biometrics                  |
-| **📋 Governance & ITSM**                 | ServiceNow, ITIL v4 Incident/Change Management, Root Cause Analysis (RCA), 500+ Asset Lifecycle Audits, Vendor Governance                     |
+| Domain | Core Platforms, Protocols & Tooling |
+| :--- | :--- |
+| **☁️ Identity & Endpoint Cloud** | Microsoft Entra ID (Azure AD), Microsoft Intune, Windows Autopilot, SCCM / MECM, Windows Server (AD DS, GPO, DNS, DHCP) |
+| **🔒 Defensive SecOps & Perimeter** | Zero-Trust Architecture, Edge Firewalls, MikroTik RouterOS (MTCNA), SSH Sentinel Alert, Octesy Helix EDR, OctaGuard USB Shield, CIS Hardening |
+| **⚡ AIOps & Automation** | Python Telemetry & HLS Servers, PowerShell Remediation Scripts, Bash Daemons, LSTM Sequence Autoencoders, Acoustic Side-Channel ML |
+| **📡 Core Infrastructure & Clinical IT** | Dual-WAN Multi-ISP Failover, HMS / EMR / POS Platforms, Linux Call-Center PBX VoIP, PRTG & MRTG Telemetry, CCTV & Biometrics |
+| **📋 Governance & ITSM** | ServiceNow, ITIL v4 Incident/Change Management, Root Cause Analysis (RCA), 500+ Asset Lifecycle Audits, Vendor Governance |
 
 ---
 
@@ -94,11 +94,11 @@ mandate: "Transforming fragile IT estates into self-healing, Zero-Trust resilien
 
 Peer-reviewed preprints published on **Zenodo**, with interactive findings previews and one-click DOI & BibTeX citation copy directly in the portfolio:
 
-| Publication                                                                               | Methodology & Impact                                                                               | DOI Record                                                                                                                                               |
-| :---------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Automated Anomaly Detection in Cloud Microservices Using LSTM Autoencoders**            | Deep sequence modeling capturing multi-metric temporal drift ahead of SLA degradation              | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18813175-6ee7b7?style=flat-square&labelColor=03050a)](https://zenodo.org/records/18813175)     |
-| **Unsupervised Anomaly Detection in Microservice Telemetry: Identifying Silent Failures** | Unsupervised multivariate clustering uncovering non-crashing grey failures and tail-latency spikes | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18477902-38bdf8?style=flat-square&labelColor=03050a)](https://zenodo.org/records/18477902)     |
-| **Leveraging Acoustic Side-Channel Analysis for Predictive Hardware Maintenance**         | Non-invasive acoustic spectrogram classification predicting fan & server hardware wear early       | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19229515-e5c17a?style=flat-square&labelColor=03050a)](https://doi.org/10.5281/zenodo.19229515) |
+| Publication | Methodology & Impact | DOI Record |
+| :--- | :--- | :--- |
+| **Automated Anomaly Detection in Cloud Microservices Using LSTM Autoencoders** | Deep sequence modeling capturing multi-metric temporal drift ahead of SLA degradation | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18813175-6ee7b7?style=flat-square&labelColor=03050a)](https://zenodo.org/records/18813175) |
+| **Unsupervised Anomaly Detection in Microservice Telemetry: Identifying Silent Failures** | Unsupervised multivariate clustering uncovering non-crashing grey failures and tail-latency spikes | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18477902-38bdf8?style=flat-square&labelColor=03050a)](https://zenodo.org/records/18477902) |
+| **Leveraging Acoustic Side-Channel Analysis for Predictive Hardware Maintenance** | Non-invasive acoustic spectrogram classification predicting fan & server hardware wear early | [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19229515-e5c17a?style=flat-square&labelColor=03050a)](https://doi.org/10.5281/zenodo.19229515) |
 
 ---
 
@@ -133,7 +133,7 @@ flowchart TB
 ## 🎮 Interactive Experience Guide
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=700&color=E5C17A&center=true&vCenter=true&width=720&height=30&lines=%3E+Press+Ctrl%2BK+anywhere+to+open+NOC-SENTINEL+CLI;%3E+Click+Ask+AI+Advisor+to+evaluate+Job+Descriptions+live;%3E+Toggle+Failover+%26+Threat+Simulator+inside+Active+Defense+Mesh;%3E+Click+the+3D+Quantum+Cube+to+cycle+4+spatial+topologies" alt="Interactive Tips" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=700&color=E5C17A&center=true&vCenter=true&width=740&height=32&lines=%3E+Press+Ctrl%2BK+anywhere+to+open+NOC-SENTINEL+CLI;%3E+Click+Ask+AI+Advisor+to+evaluate+Job+Descriptions+live;%3E+Toggle+Failover+%26+Threat+Simulator+inside+Active+Defense+Mesh;%3E+Click+the+3D+Quantum+Cube+to+cycle+4+spatial+topologies" alt="Interactive Tips" />
 </div>
 
 1. **AI Career & Architecture Advisor:** Ask questions about Mustaquim's infrastructure, cybersecurity, or Zenodo papers—or paste a job description to run an evidence-backed fit assessment directly from the Hero or via `ask <query>` in the CLI.
@@ -142,55 +142,48 @@ flowchart TB
 4. **Live GitHub Engineering Pulse:** Syncs live repository statistics, languages, and recent commits from `@mustaquim-ms`.
 5. **Orbital Capability Observatory:** Explore all 25 engineering domains across `Infrastructure`, `Cybersecurity`, `Cloud`, and `AIOps` with an interactive targeting radar.
 6. **NOC-SENTINEL CLI (`Ctrl+K` / `Cmd+K`) & DEFCON 1:** Run `whoami`, `status`, `scan --mesh`, `ask`, `ctf` (Base64 challenge), or trigger `defcon` lockdown (`override` to disarm).
-7. **Executive Dossier & QR Verification:** Filter focus tracks, print a clean resume view, download `/assets/pdf/resume.pdf`, or scan the built-in portfolio QR code.
-
----
-
-## 📦 Asset Directory Structure
-
-```text
-public/
-├── product.html                     # Standalone Digital Storefront
-└── assets/
-    ├── logo.png                     # Brand logo (Navbar + scroll-shrunk MA monogram pill)
-    ├── pdf/
-    │   └── resume.pdf               # Direct downloadable PDF resume
-    ├── certs/
-    │   ├── 1.jpg                    # Google Cybersecurity Professional
-    │   ├── 2.jpg                    # Google IT Support Professional
-    │   ├── 3.jpg                    # IBM Data Analysis & Visualization Specialization
-    │   ├── 4.png                    # MikroTik Certified Network Associate (MTCNA)
-    │   └── 5.jpg                    # CompTIA A+ Core Specialist
-    └── projects/
-        ├── 1.jpg                    # Raudatul Quran
-        ├── 2.png                    # Octesy Webpage
-        ├── 3.png                    # Octesy Helix EDR
-        ├── 4.jpg                    # Clinic Mgmt SaaS
-        ├── 5.png                    # SSH Sentinel Alert
-        ├── 6.jpg                    # OctaGuard Prime
-        ├── 7.jpg                    # OmniCare Signage Mesh
-        └── 8.png                    # Root Pulse Security
-```
+7. **Executive Dossier & QR Verification:** Filter focus tracks, print a clean resume view, download your PDF resume, or scan the built-in portfolio QR code.
 
 ---
 
 ## 📬 Initiate Connection
 
-```bash
-➜  ~ contact --protocol secure-channel
-
-[OK] Resolving verified endpoints for Mustaquim Ahmad...
-  ├── 🌐 Live Portfolio  : https://mustaquim-ms.github.io/
-  ├── 📧 Direct Email    : mustaquimmahmad@gmail.com
-  ├── 💼 LinkedIn        : https://www.linkedin.com/in/mustaquimahmad/
-  ├── ✍️  Medium Essays   : https://medium.com/@mustaquim
-  ├── 🔬 Zenodo Research : https://zenodo.org/records/18813175
-  └── 🐙 GitHub          : https://github.com/mustaquim-ms
-```
-
 <div align="center">
 
-<!-- Animated Gradient Wave Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03050a,50:064e3b,100:e5c17a&height=120&section=footer&text=%C2%A9%202026%20Mustaquim%20Ahmad%20%E2%80%A2%20Zero-Trust%20%26%20AIOps&fontSize=15&fontColor=cbd5e1&fontAlignY=72" alt="Footer Wave" width="100%" />
+<!-- Animated Terminal Handshake -->
+<a href="mailto:mustaquimmahmad@gmail.com">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2400&pause=900&color=6EE7B7&background=050914&center=true&vCenter=true&width=760&height=46&lines=%5BSECURE+CHANNEL%5D+mustaquimmahmad%40gmail.com;%5BLIVE+PORTFOLIO%5D+https%3A%2F%2Fmustaquim-ms.github.io%2F;%5BLINKEDIN+OPS%5D+linkedin.com%2Fin%2Fmustaquimahmad;%5BZENODO+RESEARCH%5D+3+Peer-Reviewed+AIOps+DOIs;%5BAVAILABLE+FOR%5D+IT+Infrastructure+%C2%B7+Zero-Trust+%C2%B7+AIOps" alt="Animated Contact Channels" />
+</a>
+
+<br /><br />
+
+<!-- Clickable Channel Badges -->
+<p>
+  <a href="mailto:mustaquimmahmad@gmail.com">
+    <img src="https://img.shields.io/badge/Email-mustaquimmahmad%40gmail.com-6ee7b7?style=for-the-badge&logo=gmail&logoColor=white&labelColor=03050a" alt="Direct Email" />
+  </a>
+  <a href="https://mustaquim-ms.github.io/">
+    <img src="https://img.shields.io/badge/Portfolio-mustaquim--ms.github.io-e5c17a?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=03050a" alt="Live Portfolio" />
+  </a>
+  <a href="https://www.linkedin.com/in/mustaquimahmad/">
+    <img src="https://img.shields.io/badge/LinkedIn-mustaquimahmad-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=03050a" alt="LinkedIn Profile" />
+  </a>
+</p>
+<p>
+  <a href="https://github.com/mustaquim-ms">
+    <img src="https://img.shields.io/badge/GitHub-%40mustaquim--ms-f8fafc?style=for-the-badge&logo=github&logoColor=white&labelColor=03050a" alt="GitHub" />
+  </a>
+  <a href="https://medium.com/@mustaquim">
+    <img src="https://img.shields.io/badge/Medium-%40mustaquim-e5c17a?style=for-the-badge&logo=medium&logoColor=white&labelColor=03050a" alt="Medium" />
+  </a>
+  <a href="https://zenodo.org/records/18813175">
+    <img src="https://img.shields.io/badge/Zenodo-AIOps_Research-38bdf8?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=03050a" alt="Zenodo" />
+  </a>
+</p>
+
+<br />
+
+<!-- Animated Gradient Wave Footer (XML-safe, no unescaped ampersands) -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03050a,45:064e3b,80:10b981,100:e5c17a&height=130&section=footer&text=Mustaquim%20Ahmad%20-%20Zero-Trust%20%C2%B7%20AIOps&fontSize=16&fontColor=f8fafc&animation=fadeIn&fontAlignY=72" alt="Animated Footer Wave" width="100%" />
 
 </div>
