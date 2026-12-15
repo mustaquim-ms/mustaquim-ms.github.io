@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { soundFx } from "../utils/audio";
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { soundFx } from '../utils/audio';
 
 interface NavbarProps {
   isScrolled: boolean;
@@ -19,11 +19,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [logoFailed, setLogoFailed] = useState(false);
 
   const navItems = [
-    { label: "Capabilities", href: "#skills" },
-    { label: "Deployments", href: "#projects" },
-    { label: "Research", href: "#research" },
-    { label: "Experience", href: "#experience" },
-    { label: "Storefront", href: "/product.html" },
+    { label: 'Capabilities', href: '#skills' },
+    { label: 'Deployments', href: '#projects' },
+    { label: 'Research', href: '#research' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Storefront', href: '/product.html' },
   ];
 
   return (
@@ -31,37 +31,36 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isScrolled
-            ? "top-4 w-auto px-4 py-2 rounded-full bg-[#070b14]/92 backdrop-blur-xl border border-[#6ee7b7]/40 shadow-[0_12px_36px_rgba(0,0,0,0.8)]"
-            : "top-0 w-full px-6 py-5 bg-transparent"
+            ? 'top-4 w-auto p-1.5 rounded-full bg-[#070b14]/92 backdrop-blur-xl border border-[#6ee7b7]/40 shadow-[0_12px_36px_rgba(0,0,0,0.8)]'
+            : 'top-0 w-full px-6 py-5 bg-transparent'
         }`}
       >
         <div
           className={`flex items-center transition-all duration-300 ${
             isScrolled
-              ? "justify-center gap-2.5"
-              : "max-w-7xl mx-auto justify-between gap-8"
+              ? 'justify-center'
+              : 'max-w-7xl mx-auto justify-between gap-8'
           }`}
         >
-          {/* Zone 1: Brand Emblem (/assets/logo.png) + Name (expanded) or Initials Only (scrolled) */}
+          {/* Zone 1: Brand Emblem (/assets/logo.png) + Name (expanded) or Logo Only (scrolled) */}
           <a
             href="#about"
             onClick={(e) => {
               soundFx.playTick(850, 0.02);
               if (isScrolled) {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            title={
-              isScrolled ? "Return to Top — Mustaquim Ahmad" : "Mustaquim Ahmad"
-            }
+            title={isScrolled ? 'Return to Top — Mustaquim Ahmad' : 'Mustaquim Ahmad'}
+            aria-label={isScrolled ? 'Return to Top — Mustaquim Ahmad' : 'Mustaquim Ahmad'}
             className="flex items-center gap-2.5 text-white hover:text-[#6ee7b7] transition-colors whitespace-nowrap shrink-0 no-underline group"
           >
             <span
               className={`relative flex items-center justify-center rounded-full overflow-hidden border transition-all duration-500 shrink-0 ${
                 isScrolled
-                  ? "w-8 h-8 border-[#6ee7b7]/70 shadow-[0_0_18px_rgba(110,231,183,0.35)] rotate-[360deg]"
-                  : "w-8 h-8 border-white/15 bg-[#070b14]"
+                  ? 'w-9 h-9 border-[#6ee7b7]/70 shadow-[0_0_18px_rgba(110,231,183,0.35)] rotate-[360deg]'
+                  : 'w-8 h-8 border-white/15 bg-[#070b14]'
               }`}
             >
               {!logoFailed ? (
@@ -78,11 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </span>
 
-            {isScrolled ? (
-              <span className="font-mono text-sm font-extrabold tracking-widest text-white group-hover:text-[#6ee7b7] transition-colors">
-                MA
-              </span>
-            ) : (
+            {!isScrolled && (
               <span className="text-lg font-extrabold tracking-tight text-white group-hover:text-[#6ee7b7] transition-colors">
                 Mustaquim Ahmad
               </span>
@@ -91,10 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Zone 2: Clean Typography Nav Links (hidden when scrolled to initials badge) */}
           {!isScrolled && (
-            <nav
-              className="hidden md:flex items-center gap-7"
-              aria-label="Primary Navigation"
-            >
+            <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
               {navItems.map((item) => (
                 <a
                   key={item.label}
@@ -128,11 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="md:hidden p-2 text-slate-200 hover:text-white cursor-pointer"
                 aria-label="Toggle Navigation Menu"
               >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           )}
