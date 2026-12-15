@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { motion } from 'motion/react';
-import { PROJECTS_DATA } from '../data/portfolioData';
-import { ProjectCategory, ProjectItem } from '../types/portfolio';
-import { soundFx } from '../utils/audio';
+import React, { useEffect, useMemo, useState } from "react";
+import { motion } from "motion/react";
+import { PROJECTS_DATA } from "../data/portfolioData";
+import { ProjectCategory, ProjectItem } from "../types/portfolio";
+import { soundFx } from "../utils/audio";
 import {
   CheckCircle2,
   ExternalLink,
@@ -11,23 +11,29 @@ import {
   Lock,
   Maximize2,
   X,
-} from 'lucide-react';
+} from "lucide-react";
 
-const FILTER_OPTIONS: ('All' | ProjectCategory)[] = [
-  'All',
-  'Zero-Trust',
-  'AIOps',
-  'Networking',
+const FILTER_OPTIONS: ("All" | ProjectCategory)[] = [
+  "All",
+  "Cybersecurity",
+  "Web & SaaS",
+  "Systems & Net",
 ];
 
 export const DeploymentsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
-  const [imageStage, setImageStage] = useState<Record<string, 'primary' | 'fallback' | 'none'>>({});
-  const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
+    "All",
+  );
+  const [imageStage, setImageStage] = useState<
+    Record<string, "primary" | "fallback" | "none">
+  >({});
+  const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(
+    null,
+  );
 
   const filteredProjects = useMemo(
     () =>
-      activeCategory === 'All'
+      activeCategory === "All"
         ? PROJECTS_DATA
         : PROJECTS_DATA.filter((p) => p.category === activeCategory),
     [activeCategory],
@@ -36,25 +42,25 @@ export const DeploymentsSection: React.FC = () => {
   useEffect(() => {
     if (!inspectedProject) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInspectedProject(null);
+      if (e.key === "Escape") setInspectedProject(null);
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [inspectedProject]);
 
   const getActiveSrc = (project: ProjectItem) => {
-    const stage = imageStage[project.id] ?? 'primary';
-    if (stage === 'primary') return project.image;
-    if (stage === 'fallback') return project.fallbackImage;
+    const stage = imageStage[project.id] ?? "primary";
+    if (stage === "primary") return project.image;
+    if (stage === "fallback") return project.fallbackImage;
     return undefined;
   };
 
   const handleImageError = (project: ProjectItem) => {
-    const current = imageStage[project.id] ?? 'primary';
+    const current = imageStage[project.id] ?? "primary";
     setImageStage((prev) => ({
       ...prev,
       [project.id]:
-        current === 'primary' && project.fallbackImage ? 'fallback' : 'none',
+        current === "primary" && project.fallbackImage ? "fallback" : "none",
     }));
   };
 
@@ -64,18 +70,19 @@ export const DeploymentsSection: React.FC = () => {
       <div className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
         <div>
           <div className="text-sm font-medium text-[#e5c17a] mb-2">
-            Production Architecture &amp; Systems ({PROJECTS_DATA.length} Case Studies)
+            Production Architecture &amp; Systems ({PROJECTS_DATA.length} Case
+            Studies)
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Featured{' '}
+            Featured{" "}
             <span className="font-serif italic font-normal text-[#6ee7b7]">
               Deployments
             </span>
           </h2>
           <p className="mt-3 text-slate-400 text-sm max-w-xl leading-relaxed">
             Enterprise Zero-Trust identity fabrics, deterministic Dual-WAN high
-            availability, and predictive clinical telemetry cores. Select any card
-            to inspect its full architecture brief.
+            availability, and predictive clinical telemetry cores. Select any
+            card to inspect its full architecture brief.
           </p>
         </div>
 
@@ -83,7 +90,7 @@ export const DeploymentsSection: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1 self-start rounded-full border border-white/10 bg-[#070b14] p-1 lg:self-auto">
           {FILTER_OPTIONS.map((category) => {
             const count =
-              category === 'All'
+              category === "All"
                 ? PROJECTS_DATA.length
                 : PROJECTS_DATA.filter((p) => p.category === category).length;
 
@@ -98,8 +105,8 @@ export const DeploymentsSection: React.FC = () => {
                 aria-pressed={activeCategory === category}
                 className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                   activeCategory === category
-                    ? 'bg-[#6ee7b7] text-[#03050a]'
-                    : 'text-slate-400 hover:text-white'
+                    ? "bg-[#6ee7b7] text-[#03050a]"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 {category} ({count})
@@ -121,7 +128,11 @@ export const DeploymentsSection: React.FC = () => {
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: (idx % 2) * 0.06 }}
+              transition={{
+                duration: 0.4,
+                ease: [0.16, 1, 0.3, 1],
+                delay: (idx % 2) * 0.06,
+              }}
               className="group rounded-3xl p-6 sm:p-7 bg-[#070b14] border border-white/[0.09] flex flex-col justify-between transition-colors duration-300 hover:border-[#6ee7b7]/45"
             >
               <div>
@@ -163,7 +174,9 @@ export const DeploymentsSection: React.FC = () => {
 
                 {/* Clean Unboxed Metadata */}
                 <div className="flex flex-wrap items-center gap-2.5 mb-2.5 text-xs font-medium">
-                  <span className="font-mono text-[#6ee7b7]">{project.index}</span>
+                  <span className="font-mono text-[#6ee7b7]">
+                    {project.index}
+                  </span>
                   <span className="text-slate-600" aria-hidden="true">
                     ·
                   </span>
@@ -172,7 +185,7 @@ export const DeploymentsSection: React.FC = () => {
                     ·
                   </span>
                   <span className="text-slate-400 truncate max-w-[260px]">
-                    {project.tags.slice(0, 3).join(' · ')}
+                    {project.tags.slice(0, 3).join(" · ")}
                   </span>
                   {project.isPrivate && (
                     <>
@@ -201,7 +214,9 @@ export const DeploymentsSection: React.FC = () => {
                   <div className="grid grid-cols-3 gap-4 pt-4 mb-5 border-t border-white/[0.08] tabular-nums">
                     {project.metrics.map((m) => (
                       <div key={m.label}>
-                        <div className="text-[11px] text-slate-400">{m.label}</div>
+                        <div className="text-[11px] text-slate-400">
+                          {m.label}
+                        </div>
                         <div className="text-sm sm:text-base font-bold text-white mt-0.5 font-mono">
                           {m.value}
                         </div>
@@ -310,12 +325,14 @@ export const DeploymentsSection: React.FC = () => {
                 <span className="text-slate-600" aria-hidden="true">
                   ·
                 </span>
-                <span className="text-[#e5c17a]">{inspectedProject.category}</span>
+                <span className="text-[#e5c17a]">
+                  {inspectedProject.category}
+                </span>
                 <span className="text-slate-600" aria-hidden="true">
                   ·
                 </span>
                 <span className="text-slate-400">
-                  {inspectedProject.tags.join(' · ')}
+                  {inspectedProject.tags.join(" · ")}
                 </span>
               </div>
 
@@ -350,18 +367,19 @@ export const DeploymentsSection: React.FC = () => {
                   </div>
                 )}
 
-              {inspectedProject.metrics && inspectedProject.metrics.length > 0 && (
-                <div className="grid grid-cols-3 gap-4 py-4 mb-6 border-y border-white/[0.08] tabular-nums">
-                  {inspectedProject.metrics.map((m) => (
-                    <div key={m.label}>
-                      <div className="text-xs text-slate-400">{m.label}</div>
-                      <div className="text-lg font-bold text-white font-mono mt-0.5">
-                        {m.value}
+              {inspectedProject.metrics &&
+                inspectedProject.metrics.length > 0 && (
+                  <div className="grid grid-cols-3 gap-4 py-4 mb-6 border-y border-white/[0.08] tabular-nums">
+                    {inspectedProject.metrics.map((m) => (
+                      <div key={m.label}>
+                        <div className="text-xs text-slate-400">{m.label}</div>
+                        <div className="text-lg font-bold text-white font-mono mt-0.5">
+                          {m.value}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
 
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
