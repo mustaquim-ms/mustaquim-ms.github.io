@@ -1,33 +1,32 @@
-import React, { useState, useEffect } from "react";
-import Lenis from "lenis";
-import { CyberPreloader } from "./components/CyberPreloader";
-import { InteractiveBackground } from "./components/InteractiveBackground";
-import { Navbar } from "./components/Navbar";
-import { HeaderHero } from "./components/HeaderHero";
-import { SkillsSection } from "./components/SkillsSection";
-import { DeploymentsSection } from "./components/DeploymentsSection";
-import { ResearchSection } from "./components/ResearchSection";
-import { DefenseGlobe3D } from "./components/DefenseGlobe3D";
-import { TopologySimulator } from "./components/TopologySimulator";
-import { GithubPulseSection } from "./components/GithubPulseSection";
-import { ExperienceSection } from "./components/ExperienceSection";
-import { CertificationsSection } from "./components/CertificationsSection";
-import { Footer } from "./components/Footer";
-import { FixedUtilities } from "./components/FixedUtilities";
-import { DefconOverlay } from "./components/DefconOverlay";
-import { ProductsBlogsModal } from "./components/ProductsBlogsModal";
-import { NocTerminalModal } from "./components/NocTerminalModal";
-import { ResumeModal } from "./components/ResumeModal";
-import { AdvisorModal } from "./components/AdvisorModal";
-import { ContactModal } from "./components/ContactModal";
-import { SpiralCanvas } from "./components/SpiralCanvas";
-import { ChapterRail } from "./components/ChapterRail";
-import { calculateScrollProgress } from "./utils/math";
+import React, { useState, useEffect } from 'react';
+import Lenis from 'lenis';
+import { CyberPreloader } from './components/CyberPreloader';
+import { InteractiveBackground } from './components/InteractiveBackground';
+import { Navbar } from './components/Navbar';
+import { HeaderHero } from './components/HeaderHero';
+import { SkillsSection } from './components/SkillsSection';
+import { DeploymentsSection } from './components/DeploymentsSection';
+import { ResearchSection } from './components/ResearchSection';
+import { DefenseGlobe3D } from './components/DefenseGlobe3D';
+import { TopologySimulator } from './components/TopologySimulator';
+import { GithubPulseSection } from './components/GithubPulseSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { CertificationsSection } from './components/CertificationsSection';
+import { Footer } from './components/Footer';
+import { FixedUtilities } from './components/FixedUtilities';
+import { DefconOverlay } from './components/DefconOverlay';
+import { ProductsBlogsModal } from './components/ProductsBlogsModal';
+import { NocTerminalModal } from './components/NocTerminalModal';
+import { ResumeModal } from './components/ResumeModal';
+import { AdvisorModal } from './components/AdvisorModal';
+import { ContactModal } from './components/ContactModal';
+import { ShortcutsModal } from './components/ShortcutsModal';
+import { SpiralCanvas } from './components/SpiralCanvas';
+import { ChapterRail } from './components/ChapterRail';
+import { calculateScrollProgress } from './utils/math';
 
 export default function App() {
-  const isAutoStart =
-    typeof window !== "undefined" &&
-    window.location.search.includes("autostart=1");
+  const isAutoStart = typeof window !== 'undefined' && window.location.search.includes('autostart=1');
   const [loading, setLoading] = useState(!isAutoStart);
 
   const [scrollY, setScrollY] = useState(0);
@@ -40,20 +39,18 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [meshTab, setMeshTab] = useState<"globe" | "simulator">("globe");
-  const [modalState, setModalState] = useState<{
-    isOpen: boolean;
-    tab: "products" | "blogs";
-  }>({
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const [meshTab, setMeshTab] = useState<'globe' | 'simulator'>('globe');
+  const [modalState, setModalState] = useState<{ isOpen: boolean; tab: 'products' | 'blogs' }>({
     isOpen: false,
-    tab: "products",
+    tab: 'products',
   });
 
   // Smooth scrolling via Lenis (respects prefers-reduced-motion)
   useEffect(() => {
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const lenis = new Lenis({
@@ -87,27 +84,41 @@ export default function App() {
       setScrollProgress(calculateScrollProgress(y, totalH, winH));
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Global Ctrl+K / Cmd+K shortcut for NOC Operations CLI
+  // Global Ctrl+K / Cmd+K (Operations CLI) & '?' (Shortcuts Guide)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsTerminalOpen((prev) => !prev);
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping) {
+        e.preventDefault();
+        setIsShortcutsOpen((prev) => !prev);
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
     <div
       className={`min-h-screen bg-[#03050a] text-[#F8FAFC] relative selection:bg-[#6ee7b7] selection:text-[#03050a] ${
-        isDefcon ? "defcon-active" : ""
+        isDefcon ? 'defcon-active' : ''
       }`}
     >
       {/* Preloader */}
@@ -126,8 +137,8 @@ export default function App() {
       {/* Clean 3-Zone Editorial Navbar */}
       <Navbar
         isScrolled={isScrolled}
-        onOpenBlogs={() => setModalState({ isOpen: true, tab: "blogs" })}
-        onOpenProducts={() => setModalState({ isOpen: true, tab: "products" })}
+        onOpenBlogs={() => setModalState({ isOpen: true, tab: 'blogs' })}
+        onOpenProducts={() => setModalState({ isOpen: true, tab: 'products' })}
         onOpenTerminal={() => setIsTerminalOpen(true)}
       />
 
@@ -136,9 +147,7 @@ export default function App() {
         {/* 1. Split Hero with 3D Quantum Rubik's Cube */}
         <HeaderHero
           scrollY={scrollY}
-          onOpenProducts={() =>
-            setModalState({ isOpen: true, tab: "products" })
-          }
+          onOpenProducts={() => setModalState({ isOpen: true, tab: 'products' })}
           onOpenResume={() => setIsResumeOpen(true)}
           onOpenTerminal={() => setIsTerminalOpen(true)}
           onOpenAdvisor={() => setIsAdvisorOpen(true)}
@@ -164,7 +173,7 @@ export default function App() {
                 Autonomous Infrastructure Sentinel
               </div>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-                Active Defense{" "}
+                Active Defense{' '}
                 <span className="font-serif italic font-normal text-[#6ee7b7]">
                   Mesh
                 </span>
@@ -175,22 +184,22 @@ export default function App() {
               <div className="inline-flex items-center p-1 rounded-xl bg-[#070b14] border border-white/10 self-start">
                 <button
                   type="button"
-                  onClick={() => setMeshTab("globe")}
+                  onClick={() => setMeshTab('globe')}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    meshTab === "globe"
-                      ? "bg-[#6ee7b7]/15 text-[#6ee7b7] border border-[#6ee7b7]/35"
-                      : "text-slate-400 hover:text-white border border-transparent"
+                    meshTab === 'globe'
+                      ? 'bg-[#6ee7b7]/15 text-[#6ee7b7] border border-[#6ee7b7]/35'
+                      : 'text-slate-400 hover:text-white border border-transparent'
                   }`}
                 >
                   3D Geodesic Globe
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMeshTab("simulator")}
+                  onClick={() => setMeshTab('simulator')}
                   className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    meshTab === "simulator"
-                      ? "bg-[#e5c17a]/15 text-[#e5c17a] border border-[#e5c17a]/35"
-                      : "text-slate-400 hover:text-white border border-transparent"
+                    meshTab === 'simulator'
+                      ? 'bg-[#e5c17a]/15 text-[#e5c17a] border border-[#e5c17a]/35'
+                      : 'text-slate-400 hover:text-white border border-transparent'
                   }`}
                 >
                   Failover &amp; Threat Simulator
@@ -199,7 +208,7 @@ export default function App() {
             </div>
           </div>
 
-          {meshTab === "globe" ? (
+          {meshTab === 'globe' ? (
             <DefenseGlobe3D isDefcon={isDefcon} />
           ) : (
             <TopologySimulator isDefcon={isDefcon} />
@@ -227,6 +236,7 @@ export default function App() {
         isScrolled={isScrolled}
         onTriggerDefcon={() => setIsDefcon(true)}
         onOpenTerminal={() => setIsTerminalOpen(true)}
+        onOpenShortcuts={() => setIsShortcutsOpen(true)}
       />
 
       {/* DEFCON 1 Emergency Lockdown Terminal Overlay */}
@@ -266,6 +276,16 @@ export default function App() {
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
+      />
+
+      {/* Keyboard Shortcuts Guide Modal */}
+      <ShortcutsModal
+        isOpen={isShortcutsOpen}
+        onClose={() => setIsShortcutsOpen(false)}
+        onOpenTerminal={() => setIsTerminalOpen(true)}
+        onOpenAdvisor={() => setIsAdvisorOpen(true)}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenContact={() => setIsContactOpen(true)}
       />
     </div>
   );
