@@ -1,11 +1,15 @@
 <div align="center">
 
-<!-- Animated Gradient Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03050a,45:064e3b,80:10b981,100:e5c17a&height=250&section=header&text=Mustaquim%20Ahmad&fontSize=56&fontColor=f8fafc&animation=fadeIn&fontAlignY=38&desc=IT%20Officer%20%E2%80%A2%20Zero-Trust%20Cyber%20Ops%20%E2%80%A2%20AIOps%20Engineering&descAlignY=62&descSize=17&descColor=6ee7b7" alt="Mustaquim Ahmad — Cyber Operations and AIOps Portfolio" width="100%" />
+<!-- Custom Animated SVG Logo Header -->
+<a href="https://mustaquim-ms.github.io/">
+  <img src="./public/assets/images/readme-logo-banner.svg" alt="Mustaquim Ahmad — Animated MA Logo Header" width="100%" />
+</a>
+
+<br />
 
 <!-- Animated Typewriter Headline -->
 <a href="https://mustaquim-ms.github.io/">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2800&pause=900&color=6EE7B7&center=true&vCenter=true&width=780&height=44&lines=Architecting+Resilient%2C+Autonomous+Systems.;500%2B+Enterprise+IT+Assets+%E2%80%A2+99.9%25+Dual-WAN+Uptime;Zero-Trust+IAM+%E2%80%A2+Defensive+SecOps+%E2%80%A2+LSTM+AIOps+Research;Interactive+3D+WebGL+%E2%80%A2+Failover+Simulator+%E2%80%A2+Gemini+AI+Advisor" alt="Animated Engineering Tagline" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=800&color=6EE7B7&center=true&vCenter=true&width=820&height=44&lines=Architecting+Resilient%2C+Autonomous+Systems.;500%2B+Enterprise+IT+Assets+%E2%80%A2+99.9%25+Dual-WAN+Uptime;Zero-Trust+IAM+%E2%80%A2+Defensive+SecOps+%E2%80%A2+LSTM+AIOps+Research;8+Shipped+Platforms+%E2%80%A2+3D+WebGL+%E2%80%A2+Gemini+AI+Advisor" alt="Animated Engineering Tagline" />
 </a>
 
 <br />
@@ -22,6 +26,7 @@
 <!-- Section Jump Bar -->
 <p>
   <a href="#-executive-mandate"><code>Executive Mandate</code></a> ·
+  <a href="#-featured-deployments-gallery"><code>Featured Projects (8)</code></a> ·
   <a href="#-core-impact-pillars"><code>Impact Pillars</code></a> ·
   <a href="#-technical-stack--arsenal"><code>Tech Stack</code></a> ·
   <a href="#-published-research-aiops"><code>AIOps Research</code></a> ·
@@ -42,7 +47,7 @@
 operator:   "Mustaquim Ahmad"
 role:       "Information Technology Officer · Cyber Operations · AIOps Strategist"
 experience: "9+ Years Enterprise IT, Security & Automation (Since Jan 2016)"
-location:   "Dhaka, Bangladesh"
+location:   "Dhaka, Bangladesh (UTC+6)"
 mandate:    "Transforming fragile IT estates into self-healing, Zero-Trust resilient systems."
 ```
 
@@ -55,6 +60,119 @@ mandate:    "Transforming fragile IT estates into self-healing, Zero-Trust resil
 | **`99.9%`** | **`500+ Assets`** | **`95% SLA · 90% FCR`** | **`3 Zenodo DOIs`** |
 | Multi-ISP Dual-WAN Failover | Endpoint & Lifecycle Governance | Arla Foods & G2G Escalations | LSTM & Acoustic AIOps ML |
 
+</div>
+
+---
+
+## 🖼️ Featured Deployments Gallery
+
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=700&color=E5C17A&center=true&vCenter=true&width=760&height=30&lines=01+Raudatul+Quran+%E2%80%A2+02+EchoFlow+%E2%80%A2+03+OctaGuard+%E2%80%A2+04+Counted;05+Octesy+%E2%80%A2+06+School+App+%E2%80%A2+07+Thikana+%E2%80%A2+08+Octate+CMS" alt="Featured Projects Lineup" />
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://raudatul-quran.vercel.app/">
+          <img src="./public/assets/images/projects/quran.png" alt="01. Raudatul Quran" width="100%" />
+        </a>
+        <br />
+        <strong>01 · Raudatul Quran</strong><br />
+        <sub><code>Web & SaaS</code> · <code>Next.js</code> · <code>WCAG AAA</code></sub><br />
+        <sub>Serene digital Quranic reflection, Ruqyah Ash-Shar'iyyah, and Prophets' Journey platform with fluid Arabic typography.</sub>
+      </div>
+    </td>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://mustaquim-ms.github.io/#project=echoflow">
+          <img src="./public/assets/images/projects/echoflow-notebook.png" alt="02. EchoFlow Notebook" width="100%" />
+        </a>
+        <br />
+        <strong>02 · EchoFlow</strong><br />
+        <sub><code>Web & SaaS</code> · <code>React</code> · <code>Calendar Engine</code></sub><br />
+        <sub>Obsidian-and-amber executive notebook unifying daily logs, monthly scheduling, and distraction-free focus flows.</sub>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://mustaquim-ms.github.io/#project=octaguard">
+          <img src="./public/assets/images/projects/octaguard.png" alt="03. OctaGuard" width="100%" />
+        </a>
+        <br />
+        <strong>03 · OctaGuard</strong><br />
+        <sub><code>Cybersecurity</code> · <code>Zero-Trust</code> · <code>Python</code></sub><br />
+        <sub>Enterprise endpoint posture & USB sentinel suite with live threat-radar topology and tamper-proof audit trails.</sub>
+      </div>
+    </td>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://mustaquim-ms.github.io/#project=counted">
+          <img src="./public/assets/images/projects/counted.png" alt="04. Counted Live Operations" width="100%" />
+        </a>
+        <br />
+        <strong>04 · Counted</strong><br />
+        <sub><code>Systems & Net</code> · <code>Analytics</code> · <code>TypeScript</code></sub><br />
+        <sub>Real-time live operations and inventory command dashboard with audit-ready reconciliation and tabular KPI metrics.</sub>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://octesy.vercel.app/">
+          <img src="./public/assets/images/projects/octesy.png" alt="05. Octesy" width="100%" />
+        </a>
+        <br />
+        <strong>05 · Octesy</strong><br />
+        <sub><code>Web & SaaS</code> · <code>Three.js</code> · <code>Next.js</code></sub><br />
+        <sub>Flagship engineering, cybersecurity, and brand platform powered by an interactive 3D WebGL globe under 45kB gzipped.</sub>
+      </div>
+    </td>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://mustaquim-ms.github.io/#project=school-app">
+          <img src="./public/assets/images/projects/school-app.png" alt="06. School App" width="100%" />
+        </a>
+        <br />
+        <strong>06 · School App</strong><br />
+        <sub><code>Web & SaaS</code> · <code>EdTech</code> · <code>RBAC</code></sub><br />
+        <sub>Octesy School & College Dashboard centralizing attendance telemetry, academic grading, and tuition fee analytics.</sub>
+      </div>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://mustaquim-ms.github.io/#project=thikana">
+          <img src="./public/assets/images/projects/thikana.png" alt="07. Thikana" width="100%" />
+        </a>
+        <br />
+        <strong>07 · Thikana</strong><br />
+        <sub><code>Systems & Net</code> · <code>PropTech</code> · <code>Mobile UX</code></sub><br />
+        <sub>Mobile-first residential management app with flat profiles, BDT itemized monthly charges, and one-tap billing.</sub>
+      </div>
+    </td>
+    <td width="50%" valign="top">
+      <div align="center">
+        <a href="https://octesy-clinic-saas.vercel.app/login">
+          <img src="./public/assets/images/projects/cms.webp" alt="08. Octate CMS" width="100%" />
+        </a>
+        <br />
+        <strong>08 · CMS (Octate Clinical Flow)</strong><br />
+        <sub><code>Systems & Net</code> · <code>HIPAA / GDPR</code> · <code>PostgreSQL</code></sub><br />
+        <sub>Healthcare access portal and outpatient flow suite unifying encrypted EMR records, scheduling, and diagnostics POS.</sub>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:03050a,50:e5c17a,100:03050a&height=1" width="100%" alt="Divider" />
 </div>
 
 ---
@@ -83,7 +201,7 @@ mandate:    "Transforming fragile IT estates into self-healing, Zero-Trust resil
 | Domain | Core Platforms, Protocols & Tooling |
 | :--- | :--- |
 | **☁️ Identity & Endpoint Cloud** | Microsoft Entra ID (Azure AD), Microsoft Intune, Windows Autopilot, SCCM / MECM, Windows Server (AD DS, GPO, DNS, DHCP) |
-| **🔒 Defensive SecOps & Perimeter** | Zero-Trust Architecture, Edge Firewalls, MikroTik RouterOS (MTCNA), SSH Sentinel Alert, Octesy Helix EDR, OctaGuard USB Shield, CIS Hardening |
+| **🔒 Defensive SecOps & Perimeter** | Zero-Trust Architecture, Edge Firewalls, MikroTik RouterOS (MTCNA), OctaGuard USB Shield, CIS Hardening |
 | **⚡ AIOps & Automation** | Python Telemetry & HLS Servers, PowerShell Remediation Scripts, Bash Daemons, LSTM Sequence Autoencoders, Acoustic Side-Channel ML |
 | **📡 Core Infrastructure & Clinical IT** | Dual-WAN Multi-ISP Failover, HMS / EMR / POS Platforms, Linux Call-Center PBX VoIP, PRTG & MRTG Telemetry, CCTV & Biometrics |
 | **📋 Governance & ITSM** | ServiceNow, ITIL v4 Incident/Change Management, Root Cause Analysis (RCA), 500+ Asset Lifecycle Audits, Vendor Governance |
@@ -92,7 +210,7 @@ mandate:    "Transforming fragile IT estates into self-healing, Zero-Trust resil
 
 ## 🔬 Published Research (AIOps)
 
-Peer-reviewed preprints published on **Zenodo**, with interactive findings previews and one-click DOI & BibTeX citation copy directly in the portfolio:
+Peer-reviewed preprints published on **Zenodo**, with interactive findings previews, one-click DOI & BibTeX citation copy, and direct `#research=<id>` share links inside the portfolio:
 
 | Publication | Methodology & Impact | DOI Record |
 | :--- | :--- | :--- |
@@ -113,15 +231,15 @@ flowchart TB
     subgraph Visuals["3D WebGL & Telemetry Subsystems"]
         CUBE["Three.js Quantum Cube\n(4 Interactive Topologies + RoomEnvironment PBR)"]
         GLOBE["Active Defense Mesh\n(3D Geodesic Globe + Dual-WAN & SSH Failover Simulator)"]
-        RADAR["Orbital Capability Observatory\n(4-Pillar SVG Radar + 25 Verified Domains)"]
+        BLUEPRINT["Interactive Case-Study Blueprints\n(4-Stage Architecture Flow + Deep-Link Sharing)"]
         AUDIO["Procedural Web Audio Synthesizer\n(Zero-Asset UI Ticks, Chimes & DEFCON Sirens)"]
     end
 
     subgraph Intelligence["Full-Stack Intelligence & Operations"]
         GEMINI["AI Career & Architecture Advisor\n(Server-Side Gemini API · Q&A + JD Role Matcher)"]
-        GITHUB["Live GitHub Engineering Pulse\n(Cached Telemetry Proxy for @mustaquim-ms)"]
-        CLI["NOC-SENTINEL CLI (Ctrl+K)\n(ask AI · Mesh Scans · Base64 CTF · DEFCON 1)"]
-        DOSSIER["Executive Dossier & Contact Drawer\n(Track Presets · Scannable QR SVG · Scope Briefs)"]
+        GITHUB["Live GitHub Engineering Pulse\n(Proxy + Direct Client Fallback for GitHub Pages)"]
+        CLI["NOC-SENTINEL CLI (Ctrl+K) & Shortcuts (?)\n(ask AI · Mesh Scans · Base64 CTF · DEFCON 1)"]
+        DOSSIER["Executive Dossier & Product Showcase\n(vCard .vcf · Live Dhaka Clock · QR SVG)"]
     end
 
     UI --> Visuals
@@ -133,16 +251,16 @@ flowchart TB
 ## 🎮 Interactive Experience Guide
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=700&color=E5C17A&center=true&vCenter=true&width=740&height=32&lines=%3E+Press+Ctrl%2BK+anywhere+to+open+NOC-SENTINEL+CLI;%3E+Click+Ask+AI+Advisor+to+evaluate+Job+Descriptions+live;%3E+Toggle+Failover+%26+Threat+Simulator+inside+Active+Defense+Mesh;%3E+Click+the+3D+Quantum+Cube+to+cycle+4+spatial+topologies" alt="Interactive Tips" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=700&color=E5C17A&center=true&vCenter=true&width=760&height=32&lines=%3E+Press+Ctrl%2BK+anywhere+to+open+NOC-SENTINEL+CLI;%3E+Press+%3F+to+open+the+Keyboard+Shortcuts+Cheat-Sheet;%3E+Click+any+Deployment+card+for+its+4-Stage+Architecture+Blueprint;%3E+Save+verified+vCard+(.vcf)+or+check+live+Dhaka+UTC%2B6+availability" alt="Interactive Tips" />
 </div>
 
-1. **AI Career & Architecture Advisor:** Ask questions about Mustaquim's infrastructure, cybersecurity, or Zenodo papers—or paste a job description to run an evidence-backed fit assessment directly from the Hero or via `ask <query>` in the CLI.
-2. **Interactive 3D Quantum Cube (Hero):** Drag to orbit or click to morph between **`GRID LOCK` → `CYBER EXPLODE` → `VORTEX HELIX` → `FLAT TOPOLOGY`**.
-3. **Active Defense Mesh & Failover Simulator:** Switch seamlessly between the **3D Geodesic Globe** and the interactive **Dual-WAN Outage & SSH Brute-Force Simulator**.
-4. **Live GitHub Engineering Pulse:** Syncs live repository statistics, languages, and recent commits from `@mustaquim-ms`.
-5. **Orbital Capability Observatory:** Explore all 25 engineering domains across `Infrastructure`, `Cybersecurity`, `Cloud`, and `AIOps` with an interactive targeting radar.
-6. **NOC-SENTINEL CLI (`Ctrl+K` / `Cmd+K`) & DEFCON 1:** Run `whoami`, `status`, `scan --mesh`, `ask`, `ctf` (Base64 challenge), or trigger `defcon` lockdown (`override` to disarm).
-7. **Executive Dossier & QR Verification:** Filter focus tracks, print a clean resume view, download your PDF resume, or scan the built-in portfolio QR code.
+1. **Interactive Architecture Blueprints & Deep Links:** Inspect every project's 4-stage data-flow diagram inside its case-study drawer, or share direct links (`#project=<id>`, `#research=<id>`).
+2. **Flagship Product Portfolio:** Explore the redesigned visual storefront modal showcasing **OctaGuard**, **EchoFlow**, **Octate CMS**, **Counted**, **School App**, and **Thikana**.
+3. **AI Career & Architecture Advisor:** Ask about infrastructure, cybersecurity, or Zenodo papers—or paste a job description to evaluate role fit live.
+4. **Interactive 3D Quantum Cube & Defense Mesh:** Drag to orbit or cycle topologies, then toggle between the **3D Geodesic Globe** and the **Dual-WAN Outage & SSH Brute-Force Simulator**.
+5. **Live GitHub Engineering Pulse (GitHub Pages Ready):** Automatically syncs live `@mustaquim-ms` stats via server proxy or direct client API fallback with `localStorage` caching.
+6. **NOC-SENTINEL CLI (`Ctrl+K`) & Shortcuts Guide (`?`):** Run `whoami`, `status`, `scan --mesh`, `ask`, `ctf`, or `defcon`; press `?` anywhere for quick jumps and keycaps.
+7. **Executive Dossier, vCard & Live Dhaka Clock:** Download a one-click `.vcf` contact card, track live `UTC+6` Dhaka availability, print tailored resumes, or scan the built-in QR code.
 
 ---
 
@@ -152,7 +270,7 @@ flowchart TB
 
 <!-- Animated Terminal Handshake -->
 <a href="mailto:mustaquimmahmad@gmail.com">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2400&pause=900&color=6EE7B7&background=050914&center=true&vCenter=true&width=760&height=46&lines=%5BSECURE+CHANNEL%5D+mustaquimmahmad%40gmail.com;%5BLIVE+PORTFOLIO%5D+https%3A%2F%2Fmustaquim-ms.github.io%2F;%5BLINKEDIN+OPS%5D+linkedin.com%2Fin%2Fmustaquimahmad;%5BZENODO+RESEARCH%5D+3+Peer-Reviewed+AIOps+DOIs;%5BAVAILABLE+FOR%5D+IT+Infrastructure+%C2%B7+Zero-Trust+%C2%B7+AIOps" alt="Animated Contact Channels" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2400&pause=900&color=6EE7B7&background=050914&center=true&vCenter=true&width=780&height=46&lines=%5BSECURE+CHANNEL%5D+mustaquimmahmad%40gmail.com;%5BLIVE+PORTFOLIO%5D+https%3A%2F%2Fmustaquim-ms.github.io%2F;%5BLINKEDIN+OPS%5D+linkedin.com%2Fin%2Fmustaquimahmad;%5BZENODO+RESEARCH%5D+3+Peer-Reviewed+AIOps+DOIs;%5BLOCATION%5D+Dhaka%2C+Bangladesh+(UTC%2B6)" alt="Animated Contact Channels" />
 </a>
 
 <br /><br />
