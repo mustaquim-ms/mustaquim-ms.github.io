@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { RESEARCH_DATA } from '../data/portfolioData';
 import { soundFx } from '../utils/audio';
@@ -8,11 +8,35 @@ import {
   ChevronDown,
   Copy,
   FileCode2,
+  Link2,
 } from 'lucide-react';
 
 export const ResearchSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/^#research=([a-z0-9-]+)$/i);
+      if (!match) return;
+      const target = RESEARCH_DATA.find((p) => p.id === match[1]);
+      if (!target) return;
+      setExpandedId(target.id);
+      setHighlightedId(target.id);
+      window.setTimeout(() => {
+        const el = document.getElementById(`research-${target.id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+      window.setTimeout(() => {
+        setHighlightedId((prev) => (prev === target.id ? null : prev));
+      }, 3200);
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
 
   const handleCopy = async (key: string, text: string) => {
     try {
@@ -49,21 +73,53 @@ export const ResearchSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
         {RESEARCH_DATA.map((paper, idx) => {
           const isExpanded = expandedId === paper.id;
+          const isHighlighted = highlightedId === paper.id;
           const doiCopied = copiedKey === `${paper.id}-doi`;
           const bibtexCopied = copiedKey === `${paper.id}-bib`;
+          const linkCopied = copiedKey === `${paper.id}-link`;
+          const shareUrl =
+            typeof window !== 'undefined'
+              ? `${window.location.origin}${window.location.pathname}#research=${paper.id}`
+              : `#research=${paper.id}`;
 
           return (
             <motion.article
               key={paper.id}
+              id={`research-${paper.id}`}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: idx * 0.07 }}
-              className="group flex flex-col justify-between p-7 rounded-2xl bg-[#070b14] border border-white/[0.08] hover:border-[#6ee7b7]/50 transition-all duration-300"
+              className={`group scroll-mt-28 flex flex-col justify-between p-7 rounded-2xl bg-[#070b14] border transition-all duration-300 ${
+                isHighlighted
+                  ? 'border-[#6ee7b7] shadow-[0_0_32px_rgba(110,231,183,0.18)]'
+                  : 'border-white/[0.08] hover:border-[#6ee7b7]/50'
+              }`}
             >
               <div>
-                <div className="text-xs font-medium text-[#e5c17a] mb-4">
-                  0{idx + 1} · {paper.badge}
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="text-xs font-medium text-[#e5c17a]">
+                    0{idx + 1} · {paper.badge}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(`${paper.id}-link`, shareUrl)}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-[#6ee7b7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    title="Copy direct link to this paper"
+                    aria-label={`Copy share link for ${paper.title}`}
+                  >
+                    {linkCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#6ee7b7]" />
+                        <span className="text-[#6ee7b7]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="w-3.5 h-3.5" />
+                        <span>Share</span>
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 <h3 className="text-lg font-bold text-white group-hover:text-[#6ee7b7] transition-colors leading-snug mb-3 text-balance">
@@ -135,7 +191,11 @@ export const ResearchSection: React.FC = () => {
                       <Copy className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     )}
                     <span className="truncate">
-                      {doiCopied ? 'DOI Copied' : paper.doi}
+                      {doiCopied
+                        ? 'DOI Copied'
+                        : paper.doi.startsWith('DOI:')
+                        ? paper.doi
+                        : `DOI: ${paper.doi}`}
                     </span>
                   </button>
 
