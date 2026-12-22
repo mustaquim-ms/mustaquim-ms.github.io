@@ -1,8 +1,4 @@
-export type SkillCategory =
-  | "Infrastructure"
-  | "Cybersecurity"
-  | "AIOps"
-  | "Cloud";
+export type SkillCategory = 'Infrastructure' | 'Cybersecurity' | 'AIOps' | 'Cloud';
 
 export interface SkillItem {
   id: string;
@@ -19,7 +15,14 @@ export interface ProjectMetric {
   value: string;
 }
 
-export type ProjectCategory = "Cybersecurity" | "Web & SaaS" | "Systems & Net";
+export type ProjectCategory = 'Cybersecurity' | 'Web & SaaS' | 'Systems & Net';
+
+export interface BlueprintStep {
+  stage: string;
+  title: string;
+  detail: string;
+  accent?: 'emerald' | 'gold' | 'sky';
+}
 
 export interface ProjectItem {
   id: string;
@@ -29,6 +32,7 @@ export interface ProjectItem {
   tags: string[];
   description: string;
   architectureHighlights?: string[];
+  architectureFlow?: BlueprintStep[];
   image: string;
   fallbackImage?: string;
   liveUrl?: string;
@@ -82,7 +86,12 @@ export interface ProductItem {
   title: string;
   tagline: string;
   status: string;
+  category?: string;
+  tier?: string;
   description: string;
+  features?: string[];
+  image?: string;
+  fallbackImage?: string;
   tags: string[];
   url: string;
 }
