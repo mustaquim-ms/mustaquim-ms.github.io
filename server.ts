@@ -1,12 +1,12 @@
-import "dotenv/config";
-import fs from "node:fs";
-import path from "node:path";
-import express, { type Request, type Response } from "express";
-import { GoogleGenAI } from "@google/genai";
+import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import express, { type Request, type Response } from 'express';
+import { GoogleGenAI } from '@google/genai';
 
 const PORT = 3000;
-const HOST = "0.0.0.0";
-const GITHUB_USERNAME = "mustaquim-ms";
+const HOST = '0.0.0.0';
+const GITHUB_USERNAME = 'mustaquim-ms';
 const GITHUB_CACHE_TTL_MS = 5 * 60 * 1000;
 
 interface GithubProfileSummary {
@@ -33,97 +33,96 @@ interface GithubRepoSummary {
 }
 
 interface GithubTelemetryPayload {
-  source: "live" | "cached" | "snapshot";
+  source: 'live' | 'cached' | 'snapshot';
   fetchedAt: string;
   profile: GithubProfileSummary;
   repos: GithubRepoSummary[];
 }
 
 const VERIFIED_GITHUB_SNAPSHOT: GithubTelemetryPayload = {
-  source: "snapshot",
-  fetchedAt: "2026-03-01T00:00:00.000Z",
+  source: 'snapshot',
+  fetchedAt: '2026-03-01T00:00:00.000Z',
   profile: {
-    login: "mustaquim-ms",
-    name: "Mustaquim Ahmad",
-    bio: "Information Technology Officer · Defensive SecOps · Dual-WAN Architecture · AIOps Telemetry Researcher",
+    login: 'mustaquim-ms',
+    name: 'Mustaquim Ahmad',
+    bio: 'Information Technology Officer · Defensive SecOps · Dual-WAN Architecture · AIOps Telemetry Researcher',
     public_repos: 18,
     followers: 14,
     following: 9,
-    html_url: "https://github.com/mustaquim-ms",
-    updated_at: "2026-03-01T00:00:00.000Z",
+    html_url: 'https://github.com/mustaquim-ms',
+    updated_at: '2026-03-01T00:00:00.000Z',
   },
   repos: [
     {
       id: 1,
-      name: "SSH-Sentinel-Alert",
+      name: 'SSH-Sentinel-Alert',
       description:
-        "Real-time SSH authentication log sentinel isolating brute-force & unauthorized root logins with automated iptables jailing and webhook alerts.",
-      language: "Python",
+        'Real-time SSH authentication log sentinel isolating brute-force & unauthorized root logins with automated iptables jailing and webhook alerts.',
+      language: 'Python',
       stargazers_count: 12,
       forks_count: 3,
-      html_url: "https://github.com/mustaquim-ms/SSH-Sentinel-Alert",
-      updated_at: "2026-02-22T10:00:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms/SSH-Sentinel-Alert',
+      updated_at: '2026-02-22T10:00:00.000Z',
     },
     {
       id: 2,
-      name: "Root-Pulse-Telemetry",
+      name: 'Root-Pulse-Telemetry',
       description:
-        "Zero-drop network reconnaissance and wireless rogue AP inspection telemetry suite with automated SOAR containment.",
-      language: "TypeScript",
+        'Zero-drop network reconnaissance and wireless rogue AP inspection telemetry suite with automated SOAR containment.',
+      language: 'TypeScript',
       stargazers_count: 8,
       forks_count: 2,
-      html_url: "https://github.com/mustaquim-ms",
-      updated_at: "2026-02-18T14:20:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms',
+      updated_at: '2026-02-18T14:20:00.000Z',
     },
     {
       id: 3,
-      name: "LSTM-Microservice-AIOps",
+      name: 'LSTM-Microservice-AIOps',
       description:
-        "Deep learning LSTM Autoencoder pipeline detecting multidimensional drift and silent latency anomalies across cloud telemetry.",
-      language: "Python",
+        'Deep learning LSTM Autoencoder pipeline detecting multidimensional drift and silent latency anomalies across cloud telemetry.',
+      language: 'Python',
       stargazers_count: 9,
       forks_count: 2,
-      html_url: "https://github.com/mustaquim-ms",
-      updated_at: "2026-02-05T09:15:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms',
+      updated_at: '2026-02-05T09:15:00.000Z',
     },
     {
       id: 4,
-      name: "OmniStream-Signage-HLS",
+      name: 'OmniStream-Signage-HLS',
       description:
-        "Low-latency Python + FFmpeg HLS video broadcasting server synchronizing digital signage grids across multi-floor healthcare clinics.",
-      language: "Python",
+        'Low-latency Python + FFmpeg HLS video broadcasting server synchronizing digital signage grids across multi-floor healthcare clinics.',
+      language: 'Python',
       stargazers_count: 6,
       forks_count: 1,
-      html_url: "https://github.com/mustaquim-ms",
-      updated_at: "2026-01-24T11:30:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms',
+      updated_at: '2026-01-24T11:30:00.000Z',
     },
     {
       id: 5,
-      name: "Intune-Autopilot-Hardening",
+      name: 'Intune-Autopilot-Hardening',
       description:
-        "PowerShell CIS baseline compliance scripts, USB lockdown policies, and silent Windows Autopilot diagnostic remediations.",
-      language: "PowerShell",
+        'PowerShell CIS baseline compliance scripts, USB lockdown policies, and silent Windows Autopilot diagnostic remediations.',
+      language: 'PowerShell',
       stargazers_count: 7,
       forks_count: 2,
-      html_url: "https://github.com/mustaquim-ms",
-      updated_at: "2026-01-11T16:40:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms',
+      updated_at: '2026-01-11T16:40:00.000Z',
     },
     {
       id: 6,
-      name: "MikroTik-DualWAN-Watchdog",
+      name: 'MikroTik-DualWAN-Watchdog',
       description:
-        "Deterministic multi-ISP failover scripts, recursive route verification, and PRTG/MRTG SNMP sensor probes for 99.9% clinical uptime.",
-      language: "Shell",
+        'Deterministic multi-ISP failover scripts, recursive route verification, and PRTG/MRTG SNMP sensor probes for 99.9% clinical uptime.',
+      language: 'Shell',
       stargazers_count: 5,
       forks_count: 1,
-      html_url: "https://github.com/mustaquim-ms",
-      updated_at: "2025-12-28T08:05:00.000Z",
+      html_url: 'https://github.com/mustaquim-ms',
+      updated_at: '2025-12-28T08:05:00.000Z',
     },
   ],
 };
 
-let githubCache: { expiresAt: number; payload: GithubTelemetryPayload } | null =
-  null;
+let githubCache: { expiresAt: number; payload: GithubTelemetryPayload } | null = null;
 
 const PORTFOLIO_DOSSIER_GROUNDING = `
 You are the AI Career & Architecture Advisor embedded inside the verified engineering portfolio of Mustaquim Ahmad.
@@ -162,15 +161,15 @@ CAREER HISTORY (Chronological)
 5. GrameenPhone Ltd. (Dhaka, Bangladesh) — Assistant IT Engineer (Jan 2016 – Jan 2017)
    - Supported 200+ multi-department users (~90% satisfaction), installed/configured hardware, maintained IT asset inventories, assisted OS patching, and wrote knowledge base docs.
 
-FEATURED DEPLOYMENTS (8 SYSTEMS)
-1. SSH Sentinel Alert (Python / Cyber) — Real-time journald/auth log analyzer isolating brute-force/root SSH attempts in <50ms with automated iptables host jails and webhook alerts (github.com/mustaquim-ms/SSH-Sentinel-Alert).
-2. Raudatul Quran (Next.js / Web) — 100% Lighthouse, WCAG AAA accessible digital Quran study platform (raudatul-quran.vercel.app).
-3. Octesy Webpage (Next.js / Tailwind / Framer Motion) — Edge corporate site <45kB gzipped at 60 FPS (octesy.vercel.app).
-4. Octesy Helix EDR (Python / Electron / Private) — Process lineage tracking, egress C2 socket monitoring, behavioral zero-day heuristics, AES-128 telemetry containment.
-5. OctaGuard Prime (Next.js / Node / Python / Private) — Zero-Trust USB peripheral hardware whitelisting, offline endpoint lockdown, tamper-proof forensic audit logs.
-6. Clinic Mgmt SaaS (PostgreSQL / Web / Live) — HIPAA/GDPR aligned outpatient HMS/EMR queue & RBAC platform scaling to 10k daily visits.
-7. OmniCare Signage Mesh (Python / FFmpeg HLS) — Synchronized multi-floor video broadcasting across 10+ Smart TVs at 99.98% uptime.
-8. Root Pulse Security (Python / TypeScript / EDR) — 2.4/5GHz rogue AP reconnaissance, 0.00% drop packet inspection, and SOAR containment.
+FEATURED DEPLOYMENTS (8 SYSTEMS — SERIAL ORDER)
+1. Raudatul Quran (Next.js / Web) — Minimal Quranic reflection, Ruqyah Ash-Shar'iyyah, and Prophets' Journey platform (100% Lighthouse, WCAG AAA, raudatul-quran.vercel.app).
+2. EchoFlow (React / TypeScript / Productivity) — Obsidian-and-amber executive notebook and calendar workspace uniting daily notes, schedules, and focus agendas.
+3. OctaGuard (Cybersecurity / Zero-Trust / Python / Next.js) — Enterprise endpoint security posture suite with threat-radar topology, remote USB lockdown, and tamper-proof audit trails.
+4. Counted (Operations SaaS / Analytics) — Live operations dashboard for inventory tracking, ledger reconciliation, and executive KPI monitoring.
+5. Octesy (Next.js / Three.js / Tailwind) — Flagship engineering, cybersecurity, and brand website featuring an interactive 3D WebGL globe (<45kB gzipped, octesy.vercel.app).
+6. School App (EdTech SaaS / RBAC) — Octesy School & College management dashboard covering attendance, schedules, academics, and tuition analytics.
+7. Thikana (PropTech / Mobile-First) — Apartment and residential management app for BDT monthly service charge breakdowns and one-tap resident payments.
+8. CMS (Healthcare IT / PostgreSQL / HIPAA) — Octate Clinical Management System portal with encrypted EMR records, RBAC scheduling, and outpatient queues (octesy-clinic-saas.vercel.app/login).
 
 PUBLISHED ZENODO RESEARCH (2026)
 - Automated Anomaly Detection in Cloud Microservices Using LSTM Autoencoders (DOI: 10.5281/zenodo.18813175)
@@ -191,34 +190,30 @@ OUTPUT STYLE
 
 async function createAppServer() {
   const app = express();
-  app.use(express.json({ limit: "32kb" }));
+  app.use(express.json({ limit: '32kb' }));
 
-  app.post("/api/advisor", async (req: Request, res: Response) => {
+  app.post('/api/advisor', async (req: Request, res: Response) => {
     const rawQuestion = req.body?.question;
     const rawMode = req.body?.mode;
 
-    if (typeof rawQuestion !== "string" || rawQuestion.trim().length === 0) {
-      res.status(400).json({
-        error: "Please enter a question or job description to analyze.",
-      });
+    if (typeof rawQuestion !== 'string' || rawQuestion.trim().length === 0) {
+      res.status(400).json({ error: 'Please enter a question or job description to analyze.' });
       return;
     }
 
     const question = rawQuestion.trim();
     if (question.length > 3000) {
-      res
-        .status(400)
-        .json({ error: "Input exceeds the 3,000-character limit." });
+      res.status(400).json({ error: 'Input exceeds the 3,000-character limit.' });
       return;
     }
 
-    const mode = rawMode === "jd-match" ? "jd-match" : "qa";
+    const mode = rawMode === 'jd-match' ? 'jd-match' : 'qa';
     const apiKey = process.env.GEMINI_API_KEY?.trim();
 
     if (!apiKey) {
       res.status(503).json({
         error:
-          "GEMINI_API_KEY is not configured in server secrets yet. Add GEMINI_API_KEY in Settings > Secrets to enable the AI Career & Architecture Advisor.",
+          'GEMINI_API_KEY is not configured in server secrets yet. Add GEMINI_API_KEY in Settings > Secrets to enable the AI Career & Architecture Advisor.',
       });
       return;
     }
@@ -228,53 +223,49 @@ async function createAppServer() {
         apiKey,
         httpOptions: {
           headers: {
-            "User-Agent": "aistudio-build",
+            'User-Agent': 'aistudio-build',
           },
         },
       });
 
       const promptPrefix =
-        mode === "jd-match"
-          ? "Analyze Mustaquim Ahmad’s verified dossier against this Job Description / Role Requirements and provide an honest, evidence-backed fit assessment:\n\n"
-          : "Answer this technical or recruiting question about Mustaquim Ahmad strictly from his verified dossier:\n\n";
+        mode === 'jd-match'
+          ? 'Analyze Mustaquim Ahmad’s verified dossier against this Job Description / Role Requirements and provide an honest, evidence-backed fit assessment:\n\n'
+          : 'Answer this technical or recruiting question about Mustaquim Ahmad strictly from his verified dossier:\n\n';
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: 'gemini-4-hydrogen',
         input: `${promptPrefix}${question}`,
         system_instruction: PORTFOLIO_DOSSIER_GROUNDING,
         store: false,
       });
 
       const answer =
-        typeof interaction.output_text === "string" &&
-        interaction.output_text.trim().length > 0
+        typeof interaction.output_text === 'string' && interaction.output_text.trim().length > 0
           ? interaction.output_text.trim()
-          : "No response text was returned by the model. Please try rephrasing your question.";
+          : 'No response text was returned by the model. Please try rephrasing your question.';
 
       res.json({
         answer,
         mode,
-        model: "gemini-4-hydrogen",
+        model: 'gemini-4-hydrogen',
       });
     } catch (err: unknown) {
       const message =
-        err instanceof Error
-          ? err.message
-          : "Unable to reach Gemini Interactions API.";
-      console.error("[api/advisor] Gemini error:", message);
+        err instanceof Error ? err.message : 'Unable to reach Gemini Interactions API.';
+      console.error('[api/advisor] Gemini error:', message);
       res.status(502).json({
         error: `Advisor request failed: ${message}`,
       });
     }
   });
 
-  app.get("/api/github", async (_req: Request, res: Response) => {
+  app.get('/api/github', async (_req: Request, res: Response) => {
     const now = Date.now();
     if (githubCache && now < githubCache.expiresAt) {
       res.json({
         ...githubCache.payload,
-        source:
-          githubCache.payload.source === "snapshot" ? "snapshot" : "cached",
+        source: githubCache.payload.source === 'snapshot' ? 'snapshot' : 'cached',
       });
       return;
     }
@@ -284,8 +275,8 @@ async function createAppServer() {
 
     try {
       const headers = {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "mustaquim-ahmad-portfolio",
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'mustaquim-ahmad-portfolio',
       };
 
       const [profileRes, reposRes] = await Promise.all([
@@ -293,64 +284,51 @@ async function createAppServer() {
           headers,
           signal: controller.signal,
         }),
-        fetch(
-          `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`,
-          {
-            headers,
-            signal: controller.signal,
-          },
-        ),
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`, {
+          headers,
+          signal: controller.signal,
+        }),
       ]);
 
       if (!profileRes.ok || !reposRes.ok) {
-        throw new Error(
-          `GitHub upstream returned ${profileRes.status}/${reposRes.status}`,
-        );
+        throw new Error(`GitHub upstream returned ${profileRes.status}/${reposRes.status}`);
       }
 
-      const profileJson =
-        (await profileRes.json()) as Partial<GithubProfileSummary>;
-      const reposJson = (await reposRes.json()) as Array<
-        Partial<GithubRepoSummary>
-      >;
+      const profileJson = (await profileRes.json()) as Partial<GithubProfileSummary>;
+      const reposJson = (await reposRes.json()) as Array<Partial<GithubRepoSummary>>;
 
       const payload: GithubTelemetryPayload = {
-        source: "live",
+        source: 'live',
         fetchedAt: new Date().toISOString(),
         profile: {
           login: profileJson.login ?? GITHUB_USERNAME,
-          name: profileJson.name ?? "Mustaquim Ahmad",
+          name: profileJson.name ?? 'Mustaquim Ahmad',
           bio: profileJson.bio ?? VERIFIED_GITHUB_SNAPSHOT.profile.bio,
           public_repos:
-            typeof profileJson.public_repos === "number"
+            typeof profileJson.public_repos === 'number'
               ? profileJson.public_repos
               : VERIFIED_GITHUB_SNAPSHOT.profile.public_repos,
           followers:
-            typeof profileJson.followers === "number"
+            typeof profileJson.followers === 'number'
               ? profileJson.followers
               : VERIFIED_GITHUB_SNAPSHOT.profile.followers,
           following:
-            typeof profileJson.following === "number"
+            typeof profileJson.following === 'number'
               ? profileJson.following
               : VERIFIED_GITHUB_SNAPSHOT.profile.following,
-          html_url:
-            profileJson.html_url ?? VERIFIED_GITHUB_SNAPSHOT.profile.html_url,
+          html_url: profileJson.html_url ?? VERIFIED_GITHUB_SNAPSHOT.profile.html_url,
           updated_at: profileJson.updated_at ?? new Date().toISOString(),
         },
         repos: Array.isArray(reposJson)
           ? reposJson.slice(0, 6).map((repo, idx) => ({
-              id: typeof repo.id === "number" ? repo.id : idx + 100,
+              id: typeof repo.id === 'number' ? repo.id : idx + 100,
               name: repo.name ?? `Repository-${idx + 1}`,
               description: repo.description ?? null,
-              language: repo.language ?? "TypeScript",
+              language: repo.language ?? 'TypeScript',
               stargazers_count:
-                typeof repo.stargazers_count === "number"
-                  ? repo.stargazers_count
-                  : 0,
-              forks_count:
-                typeof repo.forks_count === "number" ? repo.forks_count : 0,
-              html_url:
-                repo.html_url ?? `https://github.com/${GITHUB_USERNAME}`,
+                typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0,
+              forks_count: typeof repo.forks_count === 'number' ? repo.forks_count : 0,
+              html_url: repo.html_url ?? `https://github.com/${GITHUB_USERNAME}`,
               updated_at: repo.updated_at ?? new Date().toISOString(),
               topics: Array.isArray(repo.topics) ? repo.topics : [],
             }))
@@ -374,31 +352,31 @@ async function createAppServer() {
     }
   });
 
-  if (process.env.NODE_ENV === "production") {
-    const distDir = path.resolve(process.cwd(), "dist");
+  if (process.env.NODE_ENV === 'production') {
+    const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
-    app.get("/{*splat}", (_req: Request, res: Response) => {
-      const indexFile = path.join(distDir, "index.html");
+    app.get('/{*splat}', (_req: Request, res: Response) => {
+      const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {
         res.sendFile(indexFile);
       } else {
-        res.status(404).send("Build output not found.");
+        res.status(404).send('Build output not found.');
       }
     });
   } else {
-    const { createServer: createViteServer } = await import("vite");
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "custom",
+      appType: 'custom',
     });
     app.use(vite.middlewares);
 
-    app.get("/{*splat}", async (req: Request, res: Response, next) => {
+    app.get('/{*splat}', async (req: Request, res: Response, next) => {
       try {
-        const templatePath = path.resolve(process.cwd(), "index.html");
-        const template = fs.readFileSync(templatePath, "utf-8");
+        const templatePath = path.resolve(process.cwd(), 'index.html');
+        const template = fs.readFileSync(templatePath, 'utf-8');
         const html = await vite.transformIndexHtml(req.originalUrl, template);
-        res.status(200).set({ "Content-Type": "text/html" }).end(html);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);
@@ -412,6 +390,6 @@ async function createAppServer() {
 }
 
 createAppServer().catch((err) => {
-  console.error("Failed to start server:", err);
+  console.error('Failed to start server:', err);
   process.exit(1);
 });
