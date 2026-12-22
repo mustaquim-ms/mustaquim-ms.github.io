@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { soundFx } from '../utils/audio';
-import { Volume2, VolumeX, Skull, ChevronUp, Terminal } from 'lucide-react';
+import { Volume2, VolumeX, Skull, ChevronUp, Terminal, Keyboard } from 'lucide-react';
 
 interface FixedUtilitiesProps {
   isScrolled: boolean;
   onTriggerDefcon: () => void;
   onOpenTerminal: () => void;
+  onOpenShortcuts: () => void;
 }
 
 export const FixedUtilities: React.FC<FixedUtilitiesProps> = ({
   isScrolled,
   onTriggerDefcon,
   onOpenTerminal,
+  onOpenShortcuts,
 }) => {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(soundFx.getSoundEnabled());
 
@@ -38,6 +40,19 @@ export const FixedUtilities: React.FC<FixedUtilitiesProps> = ({
           <ChevronUp className="w-4 h-4" />
         </button>
       )}
+
+      <button
+        type="button"
+        onClick={() => {
+          soundFx.playTick(1000, 0.025);
+          onOpenShortcuts();
+        }}
+        className="w-11 h-11 rounded-full bg-[#070b14]/95 text-slate-300 border border-white/15 hover:border-[#6ee7b7] hover:text-[#6ee7b7] flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+        title="Keyboard Shortcuts (?)"
+        aria-label="Open Keyboard Shortcuts Guide"
+      >
+        <Keyboard className="w-4 h-4" />
+      </button>
 
       <button
         type="button"
